@@ -23,3 +23,5 @@ nodes:
         hostPort: 8443
         listenAddress: "127.0.0.1"
         protocol: TCP
+  - role: worker
+  - role: worker
