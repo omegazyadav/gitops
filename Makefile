@@ -60,8 +60,12 @@ install-tier:
 
 uninstall-tier:
 	@find apps -name '*.yaml' ! -name 'kustomization.yaml' | while read -r f; do \
-		if grep -q "tier: $(TIER)$$" "$$f"; then \
-			name=$$(grep "name:" "$$f" | head -1 | awk '{print $$2}'); \
-			argocd app delete $$name --cascade --yes; \
-		fi; \
-	done
+          if grep -q "tier: $(TIER)$$" "$$f"; then \
+                  if grep -q '^kind: ApplicationSet$$' "$$f"; then \
+                          kubectl delete -f "$$f" --ignore-not-found; \
+                  else \
+                          name=$$(grep "name:" "$$f" | head -1 | awk '{print $$2}'); \
+                          argocd app delete $$name --cascade --yes; \
+                  fi; \
+          fi; \
+  done
