@@ -95,9 +95,5 @@ affinity: {}
 
 istio:
   enabled: false
-  host: mlmodel-ray.localhost
-  # Optional suffix appended to each serve-app hostname, e.g. "1-2-0" ->
-  # random-forest-1-0-0-1-2-0.mlmodel-ray.localhost. Lets multiple independent
-  # *releases* (not model versions) of the same family coexist on the cluster
-  # without Gateway/VirtualService host collisions.
+  host: mlmodel-ray.zyadav.com
   hostSuffix: ""
