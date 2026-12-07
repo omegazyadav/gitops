@@ -7,7 +7,7 @@ namespace:
 
 image:
   repository: docker.io/omegazyadav/mlmodel
-  tag: "sha-b0990c9"
+  tag: "sha-3412776"
   pullPolicy: IfNotPresent
 
 imagePullSecrets: []
@@ -19,37 +19,13 @@ serve:
   # default worker readiness probe, which checks localhost:8000/-/healthz).
   proxyLocation: EveryNode
   applications:
-    - name: random-forest-1-0-0
-      modelPath: /app/model/random_forest-1-0-0.joblib
-      routePrefix: /random-forest-1-0-0
-      deploymentName: MLModelDeployment
+    - name: distilbert-sst2-1-0-0
+      modelName: distilbert-sst2
+      routePrefix: /distilbert-sst2-1-0-0
+      deploymentName: SentimentDeployment
       autoscaling:
         minReplicas: 1
-        maxReplicas: 4
-        targetOngoingRequests: 5
-    - name: random-forest-1-0-1
-      modelPath: /app/model/random_forest-1-0-1.joblib
-      routePrefix: /random-forest-1-0-1
-      deploymentName: MLModelDeployment
-      autoscaling:
-        minReplicas: 1
-        maxReplicas: 4
-        targetOngoingRequests: 5
-    - name: random-forest-2-0-0
-      modelPath: /app/model/random_forest-2-0-0.joblib
-      routePrefix: /random-forest-2-0-0
-      deploymentName: MLModelDeployment
-      autoscaling:
-        minReplicas: 1
-        maxReplicas: 4
-        targetOngoingRequests: 5
-    - name: logistic-regression-1-0-0
-      modelPath: /app/model/logistic_regression-1-0-0.joblib
-      routePrefix: /logistic-regression-1-0-0
-      deploymentName: MLModelDeployment
-      autoscaling:
-        minReplicas: 1
-        maxReplicas: 2
+        maxReplicas: 1
         targetOngoingRequests: 5
 
 env:
@@ -96,4 +72,3 @@ affinity: {}
 istio:
   enabled: false
   host: mlmodel-ray.zyadav.com
-  hostSuffix: ""

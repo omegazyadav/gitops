@@ -9,7 +9,7 @@ metadata:
 spec:
   hosts:
     {{- range .Values.serve.applications }}
-    - {{ .name }}{{ if $.Values.istio.hostSuffix }}-{{ $.Values.istio.hostSuffix }}{{ end }}.{{ $.Values.istio.host }}
+    - {{ .name }}.{{ $.Values.istio.host }}
     {{- end }}
   gateways:
     - {{ include "mlmodel-ray.fullname" . }}
@@ -19,7 +19,7 @@ spec:
     # host-based match rewrites the URI to the app's internal route_prefix before
     # forwarding to the shared Serve HTTP proxy. The uri prefix match ("/") is required
     # for Istio to do a prefix-preserving rewrite (prepend route_prefix, keep the rest
-    # of the path, e.g. /predict -> /random-forest-1-0-0/predict) instead of replacing
+    # of the path, e.g. /predict -> /distilbert-sst2-1-0-0/predict) instead of replacing
     # the whole path.
     - name: {{ .name }}
       match:
@@ -27,7 +27,7 @@ spec:
             # prefix (not exact) match: the Host header includes the port when a
             # non-default port is used (e.g. :8080 for local kind access), and Istio's
             # authority match is a literal string compare including any port suffix.
-            prefix: {{ .name }}{{ if $.Values.istio.hostSuffix }}-{{ $.Values.istio.hostSuffix }}{{ end }}.{{ $.Values.istio.host }}
+            prefix: {{ .name }}.{{ $.Values.istio.host }}
           uri:
             prefix: /
       rewrite:

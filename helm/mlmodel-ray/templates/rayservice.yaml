@@ -14,7 +14,7 @@ spec:
         import_path: app.ray_serve:entrypoint
         route_prefix: {{ .routePrefix }}
         args:
-          model_path: {{ .modelPath }}
+          model_name: {{ .modelName }}
         deployments:
           - name: {{ .deploymentName }}
             autoscaling_config:
